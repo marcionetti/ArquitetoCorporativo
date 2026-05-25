@@ -1,0 +1,112 @@
+@startuml 02_SubdomainMap
+title Business Problem & Subdomain Mapping - Visao de Subdominios
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+skinparam legend {
+  BackgroundColor #F9FAFB
+  BorderColor #D0D5DD
+  FontColor #101828
+}
+
+skinparam rectangle<<CoreAtual>> {
+  BackgroundColor #D1E9FF
+  BorderColor #175CD3
+}
+
+skinparam rectangle<<CoreFuturo>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<SupportingEstrategico>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<SupportingCritico>> {
+  BackgroundColor #FEE4E2
+  BorderColor #D92D20
+}
+
+skinparam rectangle<<GenericSupporting>> {
+  BackgroundColor #EAECF0
+  BorderColor #667085
+}
+
+rectangle "Banco - Subdominios de Negocio" as bank {
+
+  package "Current Core" as current_core {
+    rectangle "Credit Products\nProdutos de credito" as credit <<CoreAtual>>
+  }
+
+  package "Future Core" as future_core {
+    rectangle "Payments & Accounts\nConta, pagamentos e recorrencia" as payments <<CoreFuturo>>
+  }
+
+  package "Strategic Supporting / Ecosystem" as strategic_support {
+
+    rectangle "Customer & Relationship\nCliente e relacionamento" as customer <<SupportingEstrategico>>
+
+    rectangle "Loyalty & Engagement\nCashback e campanhas" as loyalty <<SupportingEstrategico>>
+
+    rectangle "Partner Ecosystem\nParceiros e beneficios" as partners <<SupportingEstrategico>>
+
+    rectangle "Data & Customer Intelligence\nDados e personalizacao" as data <<SupportingEstrategico>>
+  }
+
+  package "Critical Supporting" as critical_support {
+    rectangle "Risk, Compliance & Fraud\nControles e seguranca" as risk <<SupportingCritico>>
+  }
+
+  package "Generic / Supporting" as generic_support {
+    rectangle "Operations & Servicing\nAtendimento e operacao" as operations <<GenericSupporting>>
+  }
+}
+
+credit ..> customer
+credit ..> risk
+
+payments --> customer
+payments --> risk
+payments --> data
+
+loyalty ..> payments
+loyalty --> partners
+loyalty --> data
+
+partners ..> payments
+
+operations ..> payments
+
+legend right
+  |= Cor |= Classificacao |
+  |<#D1E9FF>| Current Core |
+  |<#D1FADF>| Future Core |
+  |<#FEF0C7>| Supporting estrategico |
+  |<#FEE4E2>| Critical Supporting |
+  |<#EAECF0>| Generic / Supporting |
+endlegend
+
+caption Artefato [Diagrama_Subdomains] - Documento 02 Business & Capability Assessment
+@enduml

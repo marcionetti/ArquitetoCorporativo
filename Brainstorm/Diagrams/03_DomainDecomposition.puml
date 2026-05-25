@@ -1,0 +1,135 @@
+@startuml 03_DomainDecomposition
+title Domain Decomposition - Bounded Contexts & Functional Ownership
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle<<Relationship>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Transactional>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Engagement>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<Operations>> {
+  BackgroundColor #EAECF0
+  BorderColor #667085
+}
+
+skinparam rectangle<<Risk>> {
+  BackgroundColor #FEE4E2
+  BorderColor #D92D20
+}
+
+skinparam rectangle<<Data>> {
+  BackgroundColor #F2F4F7
+  BorderColor #98A2B3
+}
+
+package "Customer & Relationship Domains" {
+
+  rectangle "Customer\nManagement\n\nOwner:\nCustomer Domain" as customer <<Relationship>>
+
+  rectangle "Channel\nManagement\n\nOwner:\nDigital Channels" as channels <<Relationship>>
+
+}
+
+package "Transactional Domains" {
+
+  rectangle "Account\nManagement\n\nOwner:\nAccounts Domain" as account <<Transactional>>
+
+  rectangle "Payment\nProcessing\n\nOwner:\nPayments Domain" as payments <<Transactional>>
+
+  rectangle "Ledger & Balance\nManagement\n\nOwner:\nLedger Domain" as ledger <<Transactional>>
+
+}
+
+package "Risk & Security Domains" {
+
+  rectangle "Risk &\nCompliance\n\nOwner:\nRisk Domain" as risk <<Risk>>
+
+  rectangle "Fraud\nPrevention\n\nOwner:\nFraud Domain" as fraud <<Risk>>
+
+}
+
+package "Engagement & Ecosystem Domains" {
+
+  rectangle "Partner\nManagement\n\nOwner:\nPartner Ecosystem" as partners <<Engagement>>
+
+  rectangle "Rewards &\nCashback\n\nOwner:\nRewards Domain" as cashback <<Engagement>>
+
+  rectangle "Customer\nEngagement\n\nOwner:\nEngagement Domain" as engagement <<Engagement>>
+
+}
+
+package "Operations & Intelligence Domains" {
+
+  rectangle "Enterprise Events\nPlatform\n\nOwner:\nIntegration Platform" as events <<Data>>
+
+  rectangle "Data & Customer\nAnalytics\n\nOwner:\nData Platform" as analytics <<Data>>
+
+  rectangle "Operations &\nServicing\n\nOwner:\nOperations Domain" as operations <<Operations>>
+
+}
+
+channels --> customer
+
+customer --> account
+
+account --> payments
+payments --> ledger
+
+risk --> account
+fraud --> payments
+
+payments --> cashback
+partners --> cashback
+cashback --> engagement
+
+payments --> events
+ledger --> events
+
+events --> analytics
+analytics --> engagement
+
+operations --> customer
+
+legend right
+  |= Cor |= Dominio |
+  |<#FEF0C7>| Relationship domains |
+  |<#D1FADF>| Transactional domains |
+  |<#FEE4E2>| Risk & security |
+  |<#E9D7FE>| Engagement & ecosystem |
+  |<#EAECF0>| Operations |
+  |<#F2F4F7>| Data & interoperability |
+endlegend
+
+caption Artefato [DomainDecomposition] - Documento 03 Architecture Vision & Transformation
+@enduml

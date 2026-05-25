@@ -1,0 +1,134 @@
+@startuml 03_ASIS_Architecture
+title AS-IS Architecture - Current Credit Product Ecosystem
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle<<Channel>> {
+  BackgroundColor #EAECF0
+  BorderColor #667085
+}
+
+skinparam rectangle<<ProductSilo>> {
+  BackgroundColor #D1E9FF
+  BorderColor #175CD3
+}
+
+skinparam rectangle<<SharedPartial>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Risk>> {
+  BackgroundColor #FEE4E2
+  BorderColor #D92D20
+}
+
+skinparam rectangle<<Data>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<PainPoint>> {
+  BackgroundColor #FFFFFF
+  BorderColor #D92D20
+  FontColor #D92D20
+}
+
+package "Digital Channels" as channels {
+
+  rectangle "Mobile / Web\nChannels" as digital <<Channel>>
+
+  rectangle "Operations &\nBackoffice" as servicing <<Channel>>
+
+}
+
+package "Credit Product Domains" as products {
+
+  rectangle "Credit\nCard" as creditcard <<ProductSilo>>
+
+  rectangle "Personal\nLoans" as personalcredit <<ProductSilo>>
+
+  rectangle "Payroll\nLoans" as payroll <<ProductSilo>>
+
+  rectangle "Secured\nLoans" as securedloan <<ProductSilo>>
+
+}
+
+package "Partially Shared Capabilities" as partial {
+
+  rectangle "Customer\nManagement" as customer <<SharedPartial>>
+
+  rectangle "Risk &\nCompliance" as risk <<Risk>>
+
+  rectangle "Fraud\nPrevention" as fraud <<Risk>>
+
+  rectangle "Operations &\nSupport" as operations <<SharedPartial>>
+
+}
+
+package "Distributed Data & Integrations" as data_layer {
+
+  rectangle "Customer Data\nViews" as customerdata <<Data>>
+
+  rectangle "Product Data\nStores" as productdata <<Data>>
+
+  rectangle "Point-to-Point\nLegacy Integrations" as integrations <<PainPoint>>
+
+}
+
+digital --> creditcard
+digital --> payroll
+
+servicing --> operations
+
+creditcard --> customer
+personalcredit --> customer
+
+creditcard --> risk
+payroll --> risk
+
+creditcard --> fraud
+
+creditcard --> productdata
+securedloan --> productdata
+
+customer --> customerdata
+
+productdata --> integrations
+customerdata --> integrations
+
+operations --> personalcredit
+operations --> payroll
+
+legend right
+  |= Cor |= Significado |
+  |<#EAECF0>| Channels & Operations |
+  |<#D1E9FF>| Product-oriented domains |
+  |<#FEF0C7>| Partially shared capabilities |
+  |<#FEE4E2>| Risk, compliance & fraud |
+  |<#E9D7FE>| Distributed data |
+  |<#FFFFFF>| Point-to-point legacy integrations |
+endlegend
+
+caption Artefato [ASIS_Architecture] - Documento 03 Architecture Vision & Transformation
+@enduml

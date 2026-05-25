@@ -1,0 +1,114 @@
+@startuml 04_ABB_Map
+title Architecture Building Blocks - Reusable Enterprise Capabilities
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle<<Customer>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Core>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Strategic>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<Security>> {
+  BackgroundColor #FEE4E2
+  BorderColor #D92D20
+}
+
+skinparam rectangle<<Interoperability>> {
+  BackgroundColor #F2F4F7
+  BorderColor #98A2B3
+}
+
+package "Customer & Identity ABBs" {
+
+  rectangle "Identity & Security\n\nResponsibilities:\nAuthentication\nAuthorization\nAccess control" as identity <<Security>>
+
+  rectangle "Customer Domain\n\nResponsibilities:\nCustomer profile\nRelationship\nCustomer 360" as customer <<Customer>>
+
+}
+
+package "Transactional ABBs" {
+
+  rectangle "Account Domain\n\nResponsibilities:\nAccount lifecycle\nBalance access\nAccount status" as account <<Core>>
+
+  rectangle "Payments Domain\n\nResponsibilities:\nPayments\nTransfers\nTransaction events" as payments <<Core>>
+
+  rectangle "Ledger Domain\n\nResponsibilities:\nLedger\nBalance tracking\nReconciliation" as ledger <<Core>>
+
+}
+
+package "Interoperability ABBs" {
+
+  rectangle "Integration Governance\n\nResponsibilities:\nAPI standards\nContracts\nVersioning" as governance <<Interoperability>>
+
+  rectangle "Event Platform\n\nResponsibilities:\nEnterprise events\nStreaming\nEvent distribution" as events <<Interoperability>>
+
+}
+
+package "Engagement & Ecosystem ABBs" {
+
+  rectangle "Partner Integration\n\nResponsibilities:\nPartner APIs\nBenefits\nExternal ecosystem" as partners <<Strategic>>
+
+  rectangle "Rewards & Engagement\n\nResponsibilities:\nCashback\nCampaigns\nPersonalization" as rewards <<Strategic>>
+
+}
+
+identity --> customer
+identity --> account
+identity --> payments
+
+customer --> account
+customer --> events
+
+account --> payments
+payments --> ledger
+
+payments --> events
+ledger --> events
+
+events --> rewards
+partners --> rewards
+
+governance ..> events
+governance ..> partners
+
+legend right
+  |= Cor |= Significado |
+  |<#FEF0C7>| Customer & identity capabilities |
+  |<#D1FADF>| Core transactional building blocks |
+  |<#E9D7FE>| Strategic engagement & ecosystem |
+  |<#FEE4E2>| Security & access control |
+  |<#F2F4F7>| Interoperability & governance |
+endlegend
+
+caption Artefato [ABB_Map] - Documento 04 Architecture Decisions & Building Blocks
+@enduml

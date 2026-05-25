@@ -1,0 +1,124 @@
+@startuml 03_TransitionArchitecture_01
+title Transition Architecture 01 - Coexistence Between Legacy Credit Domains & Payment Platform
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle<<Legacy>> {
+  BackgroundColor #D1E9FF
+  BorderColor #175CD3
+}
+
+skinparam rectangle<<Transition>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Supporting>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Integration>> {
+  BackgroundColor #F2F4F7
+  BorderColor #98A2B3
+}
+
+skinparam rectangle<<Strategic>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+package "Legacy Credit Domains" {
+
+  rectangle "Credit\nProducts" as credit <<Legacy>>
+
+  rectangle "Legacy Customer\nFlows" as legacycustomer <<Legacy>>
+
+}
+
+package "Shared Transitional Platform" {
+
+  rectangle "Customer\nManagement" as customer <<Supporting>>
+
+  rectangle "Account\nManagement" as account <<Transition>>
+
+  rectangle "Payment\nProcessing" as payments <<Transition>>
+
+  rectangle "Ledger & Balance\nManagement" as ledger <<Transition>>
+
+}
+
+package "Risk & Operations" {
+
+  rectangle "Risk &\nCompliance" as risk <<Supporting>>
+
+  rectangle "Fraud\nPrevention" as fraud <<Supporting>>
+
+  rectangle "Operations &\nServicing" as operations <<Supporting>>
+
+}
+
+package "Integration & Events" {
+
+  rectangle "Enterprise Events\nPlatform" as events <<Integration>>
+
+}
+
+package "Engagement Foundations" {
+
+  rectangle "Customer\nEngagement" as engagement <<Strategic>>
+
+}
+
+credit --> customer
+legacycustomer --> customer
+
+customer --> account
+account --> payments
+payments --> ledger
+
+risk --> account
+fraud --> payments
+
+payments --> events
+ledger --> events
+
+events --> engagement
+
+operations --> customer
+operations ..> payments
+
+credit ..> payments : coexistence
+credit ..> account : gradual adoption
+
+legend right
+  |= Cor |= Significado |
+  |<#D1E9FF>| Legacy domains |
+  |<#D1FADF>| Transitional payment platform |
+  |<#FEF0C7>| Supporting shared capabilities |
+  |<#F2F4F7>| Integration & events |
+  |<#E9D7FE>| Future engagement capabilities |
+endlegend
+
+caption Artefato [TransitionArchitecture_01] - Documento 03 Architecture Vision & Transformation
+@enduml

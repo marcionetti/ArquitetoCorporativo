@@ -1,0 +1,109 @@
+@startuml 03_CapabilityPlatform
+title Shared Capability Platform - Reusable Enterprise Domains
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle<<Core>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Supporting>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Strategic>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<Data>> {
+  BackgroundColor #F2F4F7
+  BorderColor #98A2B3
+}
+
+package "Enterprise Financial Platform" {
+
+  rectangle "Risk &\nCompliance" as risk <<Supporting>>
+
+  rectangle "Customer\nManagement" as customer <<Supporting>>
+
+  rectangle "Fraud\nPrevention" as fraud <<Supporting>>
+
+  rectangle "Account\nManagement" as account <<Core>>
+
+  rectangle "Payment\nProcessing" as payments <<Core>>
+
+  rectangle "Ledger & Balance\nManagement" as ledger <<Core>>
+
+}
+
+package "Engagement & Ecosystem" {
+
+  rectangle "Partner\nManagement" as partners <<Strategic>>
+
+  rectangle "Rewards &\nCashback" as cashback <<Strategic>>
+
+  rectangle "Customer\nEngagement" as engagement <<Strategic>>
+
+}
+
+package "Data & Intelligence" {
+
+  rectangle "Enterprise Events\nPlatform" as events <<Data>>
+
+  rectangle "Customer Data &\nAnalytics" as analytics <<Data>>
+
+}
+
+customer --> account
+account --> payments
+payments --> ledger
+
+risk --> account
+fraud --> payments
+
+payments --> cashback
+partners --> cashback
+cashback --> engagement
+
+account --> events
+payments --> events
+ledger --> events
+
+customer --> analytics
+events --> analytics
+
+analytics --> engagement
+
+legend right
+  |= Cor |= Significado |
+  |<#D1FADF>| Shared core capabilities |
+  |<#FEF0C7>| Supporting enterprise capabilities |
+  |<#E9D7FE>| Strategic engagement & ecosystem |
+  |<#F2F4F7>| Data, analytics & interoperability |
+endlegend
+
+caption Artefato [CapabilityPlatform] - Documento 03 Architecture Vision & Transformation
+@enduml

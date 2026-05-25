@@ -1,0 +1,142 @@
+@startuml 03_TOBE_Architecture
+title TO-BE Architecture - Shared Financial Platform
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle<<Channel>> {
+  BackgroundColor #EAECF0
+  BorderColor #667085
+}
+
+skinparam rectangle<<CoreFuture>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<CoreCurrent>> {
+  BackgroundColor #D1E9FF
+  BorderColor #175CD3
+}
+
+skinparam rectangle<<Strategic>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<Supporting>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Data>> {
+  BackgroundColor #F2F4F7
+  BorderColor #98A2B3
+}
+
+package "Digital Channels" as channels {
+
+  rectangle "Mobile / Web\nChannels" as digital <<Channel>>
+
+  rectangle "Operations &\nServicing" as servicing <<Channel>>
+
+}
+
+package "Shared Financial Platform" as platform {
+
+  rectangle "Customer\nManagement" as customer <<Supporting>>
+
+  rectangle "Account\nManagement" as account <<CoreFuture>>
+
+  rectangle "Payment\nProcessing" as payments <<CoreFuture>>
+
+  rectangle "Ledger & Balance\nManagement" as ledger <<CoreFuture>>
+
+  rectangle "Risk &\nCompliance" as risk <<Supporting>>
+
+  rectangle "Fraud\nPrevention" as fraud <<Supporting>>
+
+}
+
+package "Engagement & Ecosystem" as engagement {
+
+  rectangle "Partner\nManagement" as partners <<Strategic>>
+
+  rectangle "Rewards &\nCashback" as cashback <<Strategic>>
+
+  rectangle "Customer\nEngagement" as customereng <<Strategic>>
+
+}
+
+package "Credit Product Domains" as credit {
+
+  rectangle "Credit\nProducts" as creditproducts <<CoreCurrent>>
+
+}
+
+package "Data & Intelligence" as data {
+
+  rectangle "Enterprise Events\nPlatform" as events <<Data>>
+
+  rectangle "Customer Data &\nAnalytics" as analytics <<Data>>
+
+}
+
+digital --> customer
+digital --> account
+
+servicing --> customer
+
+customer --> account
+account --> payments
+payments --> ledger
+
+risk --> account
+fraud --> payments
+
+creditproducts --> customer
+creditproducts ..> payments
+
+payments --> cashback
+partners --> cashback
+cashback --> customereng
+
+payments --> events
+ledger --> events
+
+customer --> analytics
+events --> analytics
+
+analytics --> customereng
+
+legend right
+  |= Cor |= Significado |
+  |<#EAECF0>| Channels & Operations |
+  |<#D1FADF>| Future core platform |
+  |<#D1E9FF>| Current credit domains |
+  |<#E9D7FE>| Strategic engagement & ecosystem |
+  |<#FEF0C7>| Supporting shared capabilities |
+  |<#F2F4F7>| Data, analytics & events |
+endlegend
+
+caption Artefato [TOBE_Architecture] - Documento 03 Architecture Vision & Transformation
+@enduml

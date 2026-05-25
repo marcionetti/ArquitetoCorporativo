@@ -1,0 +1,175 @@
+@startuml 03_TransitionArchitecture_02
+title Transition Architecture 02 - Expansion of Engagement, Partners & Interoperability
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle<<Legacy>> {
+  BackgroundColor #D1E9FF
+  BorderColor #175CD3
+}
+
+skinparam rectangle<<Transition>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Supporting>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Strategic>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<Integration>> {
+  BackgroundColor #F2F4F7
+  BorderColor #98A2B3
+}
+
+skinparam rectangle<<Interop>> {
+  BackgroundColor #EEF4FF
+  BorderColor #6172F3
+}
+
+package "Legacy Credit Domains" {
+
+  rectangle "Credit\nProducts" as credit <<Legacy>>
+
+  rectangle "Legacy Customer\nFlows" as legacycustomer <<Legacy>>
+
+}
+
+package "Enterprise Transactional Platform" {
+
+  rectangle "Customer\nManagement" as customer <<Supporting>>
+
+  rectangle "Account\nManagement" as account <<Transition>>
+
+  rectangle "Payment\nProcessing" as payments <<Transition>>
+
+  rectangle "Ledger & Balance\nManagement" as ledger <<Transition>>
+
+}
+
+package "Risk & Operations" {
+
+  rectangle "Risk &\nCompliance" as risk <<Supporting>>
+
+  rectangle "Fraud\nPrevention" as fraud <<Supporting>>
+
+  rectangle "Operations &\nServicing" as operations <<Supporting>>
+
+}
+
+package "Integration & Events Platform" {
+
+  rectangle "Enterprise Events\nPlatform" as events <<Integration>>
+
+  rectangle "Event Streaming &\nDistribution" as streaming <<Integration>>
+
+  rectangle "API Gateway" as gateway <<Integration>>
+
+}
+
+package "Cross-Domain Interoperability" {
+
+  rectangle "Customer 360\nView" as customer360 <<Interop>>
+
+  rectangle "Rules & Policy\nEngine" as rules <<Interop>>
+
+  rectangle "Notifications\nService" as notifications <<Interop>>
+
+  rectangle "Identity & Access\nManagement" as identity <<Interop>>
+
+}
+
+package "Engagement & Ecosystem Platform" {
+
+  rectangle "Partner Integration\nService" as partners <<Strategic>>
+
+  rectangle "Rewards & Cashback\nService" as cashback <<Strategic>>
+
+  rectangle "Customer Engagement\nService" as engagement <<Strategic>>
+
+  rectangle "Personalization &\nOffers" as offers <<Strategic>>
+
+}
+
+package "Data & Intelligence" {
+
+  rectangle "Insights & Decision\nIntelligence" as insights <<Integration>>
+
+  rectangle "Customer & Behavior\nAnalytics" as analytics <<Integration>>
+
+}
+
+credit --> customer
+legacycustomer --> customer
+
+customer --> account
+account --> payments
+payments --> ledger
+
+risk --> account
+fraud --> payments
+
+operations ..> payments
+
+payments --> events
+ledger --> events
+
+events --> streaming
+streaming --> gateway
+
+gateway --> partners
+gateway --> cashback
+gateway --> engagement
+
+partners --> cashback
+cashback --> engagement
+engagement --> offers
+
+events --> analytics
+analytics --> insights
+
+insights --> engagement
+
+streaming --> customer360
+streaming --> rules
+streaming --> notifications
+streaming --> identity
+
+legend right
+  |= Cor |= Significado |
+  |<#D1E9FF>| Legacy domains |
+  |<#D1FADF>| Enterprise transactional platform |
+  |<#FEF0C7>| Supporting shared capabilities |
+  |<#F2F4F7>| Integration, events & intelligence |
+  |<#E9D7FE>| Engagement & ecosystem |
+  |<#EEF4FF>| Cross-domain interoperability |
+endlegend
+
+caption Artefato [TransitionArchitecture_02] - Documento 03 Architecture Vision & Transformation
+@enduml

@@ -1,0 +1,75 @@
+@startuml 02_EmergingCapabilities
+title Emerging Capabilities & Evolution Waves
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+}
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam rectangle<<Wave1>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Wave2>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Wave3>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+package "Primeira onda - Fundacional" {
+
+  rectangle "Conta digital" as w1_1 <<Wave1>>
+  rectangle "Pagamentos" as w1_2 <<Wave1>>
+  rectangle "Saldo & Extrato" as w1_3 <<Wave1>>
+  rectangle "Antifraude transacional" as w1_4 <<Wave1>>
+}
+
+package "Segunda onda - Engajamento & Ecossistema" {
+
+  rectangle "Cashback" as w2_1 <<Wave2>>
+  rectangle "Partner Management" as w2_2 <<Wave2>>
+  rectangle "Campanhas & Ofertas" as w2_3 <<Wave2>>
+  rectangle "Customer Engagement" as w2_4 <<Wave2>>
+}
+
+package "Terceira onda - Expansao da Plataforma" {
+
+  rectangle "Produtos financeiros compostos" as w3_1 <<Wave3>>
+  rectangle "Credito contextual" as w3_2 <<Wave3>>
+  rectangle "Personalizacao financeira" as w3_3 <<Wave3>>
+  rectangle "Expansao do ecossistema" as w3_4 <<Wave3>>
+}
+
+w1_1 --> w2_1
+w1_2 --> w2_2
+w1_3 --> w2_3
+w1_4 --> w2_4
+
+w2_1 --> w3_1
+w2_2 --> w3_2
+w2_3 --> w3_3
+w2_4 --> w3_4
+
+caption Artefato [EmergingCapabilities] - Documento 02 Business & Capability Assessment
+@enduml

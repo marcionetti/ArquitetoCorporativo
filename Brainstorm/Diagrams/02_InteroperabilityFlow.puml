@@ -1,0 +1,76 @@
+@startuml 02_InteroperabilityFlow
+title Interoperability Flow - Conta de Pagamentos e Cashback
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam rectangle<<Core>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Supporting>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Critical>> {
+  BackgroundColor #FEE4E2
+  BorderColor #D92D20
+}
+
+skinparam rectangle<<Strategic>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+rectangle "Customer\nManagement" as customer <<Supporting>>
+
+rectangle "Account\nManagement" as account <<Core>>
+rectangle "Payment\nProcessing" as payments <<Core>>
+rectangle "Ledger & Balance" as ledger <<Core>>
+
+rectangle "Risk & Compliance" as risk <<Critical>>
+rectangle "Fraud Prevention" as fraud <<Critical>>
+
+rectangle "Partner\nManagement" as partner <<Strategic>>
+rectangle "Rewards & Cashback" as cashback <<Strategic>>
+rectangle "Customer\nEngagement" as engagement <<Supporting>>
+
+' fluxo principal
+customer --> account : onboarding
+account --> payments : transacoes
+payments --> ledger : saldo e extrato
+
+' controles
+risk -up-> account : validacoes
+fraud -up-> payments : monitoramento
+
+' cashback
+partner --> cashback : beneficios
+payments ..> cashback : eventos
+
+' engajamento
+cashback --> engagement : campanhas
+ledger --> engagement : comportamento
+
+' alinhamento visual
+partner -[hidden]-> payments
+risk -[hidden]-> fraud
+cashback -[hidden]-> ledger
+
+caption Artefato [Fluxo_Interoperabilidade] - Documento 02 Business & Capability Assessment
+@enduml

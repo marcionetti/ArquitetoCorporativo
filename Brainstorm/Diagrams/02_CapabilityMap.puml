@@ -1,0 +1,114 @@
+@startuml 02_CapabilityMap_Clean
+title Business Capability Map - Conta de Pagamentos como Plataforma Habilitadora
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+skinparam legend {
+  BackgroundColor #F9FAFB
+  BorderColor #D0D5DD
+  FontColor #101828
+}
+
+skinparam rectangle<<CoreAtual>> {
+  BackgroundColor #D1E9FF
+  BorderColor #175CD3
+}
+
+skinparam rectangle<<CoreFuturo>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Supporting>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Emergente>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<Generic>> {
+  BackgroundColor #EAECF0
+  BorderColor #667085
+}
+
+rectangle "Banco - Business Capability Map" as bank {
+
+  package "Current Core" as p_current {
+    rectangle "Credit\nManagement" as credit <<CoreAtual>>
+  }
+
+  package "Generic / Supporting" as p_generic {
+    rectangle "Channel\nManagement" as channels <<Generic>>
+    rectangle "Operations &\nSupport" as operations <<Generic>>
+  }
+
+  package "Supporting critico" as p_risk {
+    rectangle "Risk &\nCompliance" as risk <<Supporting>>
+    rectangle "Fraud\nPrevention" as fraud <<Supporting>>
+  }
+
+  package "Supporting estrategico" as p_strategy {
+    rectangle "Customer\nManagement" as customer <<Supporting>>
+    rectangle "Product\nManagement" as product <<Supporting>>
+    rectangle "Data & Customer\nIntelligence" as data <<Supporting>>
+    rectangle "Customer\nEngagement" as engagement <<Supporting>>
+    rectangle "Partner\nManagement" as partner <<Emergente>>
+    rectangle "Rewards & Cashback\nManagement" as rewards <<Emergente>>
+  }
+
+  package "Future Core\nConta de Pagamentos" as p_future {
+    rectangle "Account\nManagement" as account <<CoreFuturo>>
+    rectangle "Payment\nProcessing" as payments <<CoreFuturo>>
+    rectangle "Ledger & Balance\nManagement" as ledger <<CoreFuturo>>
+  }
+}
+
+credit ..> customer
+credit ..> risk
+
+customer --> account
+risk --> account
+fraud --> payments
+
+account --> payments
+payments --> ledger
+
+partner --> rewards
+rewards ..> payments
+rewards --> engagement
+data --> engagement
+
+legend right
+  |= Cor |= Classificacao |
+  |<#D1E9FF>| Current Core |
+  |<#D1FADF>| Future Core |
+  |<#FEF0C7>| Supporting |
+  |<#E9D7FE>| Supporting estrategico / emergente |
+  |<#EAECF0>| Generic / Supporting |
+endlegend
+
+caption Artefato [CapabilityMap] - Documento 02 Business & Capability Assessment
+@enduml

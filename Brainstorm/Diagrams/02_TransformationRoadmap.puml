@@ -1,0 +1,100 @@
+@startuml 02_TransformationRoadmap
+title Transformation Roadmap - Evolution Waves
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam rectangle<<Wave1>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Wave2>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Wave3>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<Outcome>> {
+  BackgroundColor #EAECF0
+  BorderColor #667085
+  FontStyle bold
+}
+
+package "Wave 1\nFundacao Transacional" as wave1 {
+
+  rectangle "Account\nManagement" as w1_account <<Wave1>>
+  rectangle "Payment\nProcessing" as w1_payments <<Wave1>>
+  rectangle "Ledger & Balance\nManagement" as w1_ledger <<Wave1>>
+  rectangle "Risk & Fraud\nControls" as w1_risk <<Wave1>>
+
+  rectangle "Base transacional\ncorporativa" as w1_outcome <<Outcome>>
+
+}
+
+package "Wave 2\nEngagement & Ecossistema" as wave2 {
+
+  rectangle "Rewards & Cashback" as w2_cashback <<Wave2>>
+  rectangle "Partner\nManagement" as w2_partner <<Wave2>>
+  rectangle "Campaigns & Offers" as w2_campaigns <<Wave2>>
+  rectangle "Customer\nEngagement" as w2_engagement <<Wave2>>
+
+  rectangle "Engajamento e\nrecorrencia" as w2_outcome <<Outcome>>
+
+}
+
+package "Wave 3\nExpansao da Plataforma" as wave3 {
+
+  rectangle "Produtos financeiros\ncompostos" as w3_products <<Wave3>>
+  rectangle "Credito\ncontextual" as w3_credit <<Wave3>>
+  rectangle "Personalizacao\nfinanceira" as w3_personalization <<Wave3>>
+  rectangle "Ecossistema\nfinanceiro ampliado" as w3_ecosystem <<Wave3>>
+
+  rectangle "Expansao acelerada\ndo portfolio" as w3_outcome <<Outcome>>
+
+}
+
+' ----------------------------
+' Relacoes internas simplificadas
+' ----------------------------
+
+w1_account --> w1_payments
+w1_payments --> w1_ledger
+w1_risk --> w1_payments
+
+w2_partner --> w2_cashback
+w2_cashback --> w2_engagement
+w2_campaigns --> w2_engagement
+
+' ----------------------------
+' Evolucao entre ondas
+' ----------------------------
+
+w1_outcome --> w2_outcome
+w2_outcome --> w3_outcome
+
+caption Artefato [TransformationRoadmap] - Documento 02 Business & Capability Assessment
+@enduml

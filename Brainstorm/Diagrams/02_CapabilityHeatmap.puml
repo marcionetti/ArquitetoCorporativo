@@ -1,0 +1,44 @@
+@startuml 02_CapabilityHeatmap
+title Capability Heatmap - Maturidade, Criticidade e Potencial Estratégico
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundCorner 8
+
+skinparam table {
+  BorderColor #D0D5DD
+  HeaderBackgroundColor #F2F4F7
+  HeaderFontColor #101828
+  FontColor #101828
+}
+
+map "Business Capabilities" as capabilities {
+  Customer Management => <back:#FEE4E2>Dispersa / visão não consolidada</back>
+  Product Management => <back:#FEF0C7>Parcial / por linha de produto</back>
+  Credit Management => <back:#FEF0C7>Maduro, mas em silos</back>
+  Account Management => <back:#E9D7FE>Emergente / core futuro</back>
+  Payment Processing => <back:#E9D7FE>Emergente / core futuro</back>
+  Ledger & Balance Management => <back:#E9D7FE>Inexistente ou não corporativo</back>
+  Risk & Compliance => <back:#D1FADF>Reutilizável / adaptar para conta</back>
+  Fraud Prevention => <back:#FEF0C7>Existente / expandir para transacional</back>
+  Data & Customer Intelligence => <back:#FEE4E2>Dispersa entre domínios</back>
+  Customer Engagement => <back:#FEF0C7>Parcial / evoluir recorrência</back>
+  Partner Management => <back:#E9D7FE>Emergente / ecossistema</back>
+  Rewards & Cashback Management => <back:#E9D7FE>Emergente / expansão estratégica</back>
+  Channel Management => <back:#D1FADF>Existente / padronizável</back>
+  Operations & Support => <back:#FEF0C7>Existente / integração necessária</back>
+}
+
+legend right
+  |= Cor |= Significado |
+  |<#D1FADF>| High Maturity / Reusable |
+  |<#FEF0C7>| Partial / Requires Evolution |
+  |<#FEE4E2>| Fragmented / Requires Transformation |
+  |<#E9D7FE>| Emerging / Strategic Future |
+  |<#EAECF0>| Generic / supporting |
+endlegend
+
+caption Artefato [CapabilityHeatmap] - Documento 02 Business & Capability Assessment
+@enduml

@@ -1,0 +1,127 @@
+@startuml 03_TransformationRoadmap
+title Transformation Roadmap - Evolution Waves of the Financial Platform
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle<<Wave1>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Wave2>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Wave3>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<Outcome>> {
+  BackgroundColor #F2F4F7
+  BorderColor #98A2B3
+}
+
+package "Wave 1\nTransactional Foundation" {
+
+  rectangle "Customer\nManagement" as customer <<Wave1>>
+
+  rectangle "Account\nManagement" as account <<Wave1>>
+
+  rectangle "Payment\nProcessing" as payments <<Wave1>>
+
+  rectangle "Ledger & Balance\nManagement" as ledger <<Wave1>>
+
+  rectangle "Risk & Fraud\nControls" as risk <<Wave1>>
+
+  rectangle "Enterprise Events\nPlatform" as events <<Wave1>>
+
+  rectangle "Outcome:\nShared transactional\nfoundation" as outcome1 <<Outcome>>
+
+}
+
+package "Wave 2\nEngagement & Ecosystem Expansion" {
+
+  rectangle "Partner\nIntegration" as partners <<Wave2>>
+
+  rectangle "Rewards & Cashback" as cashback <<Wave2>>
+
+  rectangle "Customer\nEngagement" as engagement <<Wave2>>
+
+  rectangle "Personalization &\nOffers" as offers <<Wave2>>
+
+  rectangle "Customer 360\nView" as customer360 <<Wave2>>
+
+  rectangle "Outcome:\nRecurring engagement\nand ecosystem growth" as outcome2 <<Outcome>>
+
+}
+
+package "Wave 3\nEnterprise Financial Expansion" {
+
+  rectangle "Contextual\nCredit" as contextual <<Wave3>>
+
+  rectangle "Composable Financial\nProducts" as products <<Wave3>>
+
+  rectangle "Financial Ecosystem\nExpansion" as ecosystem <<Wave3>>
+
+  rectangle "Advanced Decision\nIntelligence" as intelligence <<Wave3>>
+
+  rectangle "Outcome:\nEnterprise Financial\nPlatform Expansion" as outcome3 <<Outcome>>
+
+}
+
+customer --> account
+account --> payments
+payments --> ledger
+
+risk --> payments
+payments --> events
+
+events --> partners
+
+partners --> cashback
+cashback --> engagement
+engagement --> offers
+
+events --> customer360
+
+customer360 --> contextual
+customer360 --> intelligence
+
+offers --> products
+engagement --> ecosystem
+
+outcome1 --> outcome2
+outcome2 --> outcome3
+
+legend right
+  |= Cor |= Significado |
+  |<#D1FADF>| Wave 1 - Transactional foundation |
+  |<#FEF0C7>| Wave 2 - Engagement & ecosystem |
+  |<#E9D7FE>| Wave 3 - Financial expansion |
+  |<#F2F4F7>| Strategic business outcomes |
+endlegend
+
+caption Artefato [TransformationRoadmap] - Documento 03 Architecture Vision & Transformation
+@enduml

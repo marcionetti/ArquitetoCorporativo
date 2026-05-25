@@ -1,0 +1,91 @@
+@startuml 02_BusinessProblemMap
+title Business Problems & Organizational Impacts
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+}
+
+skinparam rectangle<<Problem>> {
+  BackgroundColor #FEE4E2
+  BorderColor #D92D20
+}
+
+skinparam rectangle<<Impact>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Domain>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+package "Problemas de negocio" {
+
+  rectangle "Capacidades em silos" as p1 <<Problem>>
+  rectangle "Baixa interoperabilidade" as p2 <<Problem>>
+  rectangle "Visao dispersa do cliente" as p3 <<Problem>>
+  rectangle "Ausencia de plataforma transacional" as p4 <<Problem>>
+  rectangle "Dificuldade de integrar parceiros" as p5 <<Problem>>
+}
+
+package "Impactos organizacionais" {
+
+  rectangle "Baixo reaproveitamento" as i1 <<Impact>>
+  rectangle "Jornadas fragmentadas" as i2 <<Impact>>
+  rectangle "Lentidao para novos produtos" as i3 <<Impact>>
+  rectangle "Baixa recorrencia de uso" as i4 <<Impact>>
+  rectangle "Complexidade operacional" as i5 <<Impact>>
+}
+
+package "Subdominios impactados" {
+
+  rectangle "Credit Products" as d1 <<Domain>>
+  rectangle "Payments & Accounts" as d2 <<Domain>>
+  rectangle "Customer & Relationship" as d3 <<Domain>>
+  rectangle "Partner Ecosystem" as d4 <<Domain>>
+  rectangle "Risk & Fraud" as d5 <<Domain>>
+  rectangle "Data & Intelligence" as d6 <<Domain>>
+}
+
+p1 --> i1
+p1 --> i3
+
+p2 --> i2
+p2 --> i3
+
+p3 --> i2
+p3 --> i4
+
+p4 --> i4
+p4 --> i3
+
+p5 --> i5
+
+i1 --> d1
+i2 --> d3
+i3 --> d2
+i4 --> d2
+i5 --> d4
+
+d2 --> d5
+d2 --> d6
+
+caption Artefato [Mapa_ProblemasNegocio] - Documento 02 Business & Capability Assessment
+@enduml

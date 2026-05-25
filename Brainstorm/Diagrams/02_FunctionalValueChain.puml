@@ -1,0 +1,99 @@
+@startuml 02_FunctionalValueChain
+title Functional Value Chain - Plataforma Financeira e Engajamento
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam rectangle<<Primary>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Supporting>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Strategic>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+rectangle "Aquisicao &\nRelacionamento" as v1 <<Supporting>>
+
+rectangle "Produtos\nFinanceiros" as v2 <<Primary>>
+
+rectangle "Operacao\nTransacional" as v3 <<Primary>>
+
+rectangle "Engajamento &\nFidelizacao" as v4 <<Strategic>>
+
+rectangle "Parceiros &\nEcossistema" as v5 <<Strategic>>
+
+rectangle "Dados & Inteligencia\nCorporativa" as v6 <<Supporting>>
+
+rectangle "Operacoes & Servicing" as v7 <<Supporting>>
+
+v1 --> v2
+v2 --> v3
+v3 --> v4
+v4 --> v5
+v5 --> v6
+v6 --> v7
+
+note bottom of v1
+Customer Management
+Channels
+Customer Engagement
+end note
+
+note bottom of v2
+Credit Products
+Account Management
+Product Management
+end note
+
+note bottom of v3
+Payments
+Ledger
+Balance
+end note
+
+note bottom of v4
+Cashback
+Campaigns
+Offers
+end note
+
+note bottom of v5
+Partner Management
+Benefits
+Integrations
+end note
+
+note bottom of v6
+Analytics
+Customer Intelligence
+Personalization
+end note
+
+note bottom of v7
+Operations
+Servicing
+Support
+end note
+
+caption Artefato [FunctionalValueChain] - Documento 02 Business & Capability Assessment
+@enduml

@@ -1,0 +1,141 @@
+@startuml 03_MicroserviceBoundaries
+title Microservice Boundaries - Decoupled Enterprise Capabilities
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam package {
+  BorderColor #D0D5DD
+  BackgroundColor #F9FAFB
+  FontColor #101828
+}
+
+skinparam rectangle<<Core>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<Supporting>> {
+  BackgroundColor #FEF0C7
+  BorderColor #DC6803
+}
+
+skinparam rectangle<<Strategic>> {
+  BackgroundColor #E9D7FE
+  BorderColor #7F56D9
+}
+
+skinparam rectangle<<Integration>> {
+  BackgroundColor #F2F4F7
+  BorderColor #98A2B3
+}
+
+skinparam rectangle<<Contract>> {
+  BackgroundColor #FFFFFF
+  BorderColor #667085
+  LineStyle dashed
+}
+
+package "Customer Domain" {
+
+  rectangle "Customer API\nContract" as customerapi <<Contract>>
+
+  rectangle "Customer Service" as customer <<Supporting>>
+
+}
+
+package "Accounts Domain" {
+
+  rectangle "Account API\nContract" as accountapi <<Contract>>
+
+  rectangle "Account Service" as account <<Core>>
+
+}
+
+package "Payments Domain" {
+
+  rectangle "Payment Service" as payments <<Core>>
+
+  rectangle "Payment Events" as payevents <<Integration>>
+
+}
+
+package "Ledger Domain" {
+
+  rectangle "Ledger Service" as ledger <<Core>>
+
+}
+
+package "Risk & Fraud Domain" {
+
+  rectangle "Risk Service" as risk <<Supporting>>
+
+  rectangle "Fraud Service" as fraud <<Supporting>>
+
+}
+
+package "Integration & Events Platform" {
+
+  rectangle "Enterprise Events\nPlatform" as events <<Integration>>
+
+}
+
+package "Partner Ecosystem Domain" {
+
+  rectangle "Partner Integration\nService" as partners <<Strategic>>
+
+}
+
+package "Engagement Domain" {
+
+  rectangle "Rewards & Cashback\nService" as cashback <<Strategic>>
+
+  rectangle "Customer Engagement\nService" as engagement <<Strategic>>
+
+}
+
+customerapi --> customer
+customer --> accountapi
+accountapi --> account
+
+risk --> account
+fraud --> payments
+
+account --> payments
+
+payments --> payevents
+payevents --> events
+
+payments --> ledger
+
+partners --> cashback
+
+events --> cashback
+events --> engagement
+
+cashback --> engagement
+
+legend right
+  |= Cor |= Significado |
+  |<#D1FADF>| Core transactional services |
+  |<#FEF0C7>| Supporting enterprise services |
+  |<#E9D7FE>| Strategic engagement services |
+  |<#F2F4F7>| Integration & events |
+  |<#FFFFFF>| API contracts / decoupling |
+endlegend
+
+caption Artefato [MicroserviceBoundaries] - Documento 03 Architecture Vision & Transformation
+@enduml

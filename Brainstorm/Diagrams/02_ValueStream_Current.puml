@@ -1,0 +1,64 @@
+@startuml 02_ValueStream_Current
+title Current Value Stream - Jornada e Gargalos Operacionais
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam linetype ortho
+
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+  FontSize 11
+}
+
+skinparam rectangle<<ValueStep>> {
+  BackgroundColor #D1FADF
+  BorderColor #039855
+}
+
+skinparam rectangle<<PainPoint>> {
+  BackgroundColor #FEE4E2
+  BorderColor #D92D20
+}
+
+rectangle "Prospectar Cliente" as s1 <<ValueStep>>
+rectangle "Ofertar Produto" as s2 <<ValueStep>>
+rectangle "Contratar Produto" as s3 <<ValueStep>>
+rectangle "Ativar Conta / Produto" as s4 <<ValueStep>>
+rectangle "Operar Transacoes" as s5 <<ValueStep>>
+rectangle "Engajar Cliente" as s6 <<ValueStep>>
+rectangle "Evoluir Portfolio" as s7 <<ValueStep>>
+
+s1 --> s2
+s2 --> s3
+s3 --> s4
+s4 --> s5
+s5 --> s6
+s6 --> s7
+
+rectangle "Visao fragmentada do cliente" as p1 <<PainPoint>>
+rectangle "Integracoes especificas por produto" as p2 <<PainPoint>>
+rectangle "Dependencia de silos operacionais" as p3 <<PainPoint>>
+rectangle "Baixa interoperabilidade" as p4 <<PainPoint>>
+rectangle "Baixo reaproveitamento" as p5 <<PainPoint>>
+
+p1 -up-> s1
+p1 -up-> s6
+
+p2 -up-> s3
+p2 -up-> s4
+
+p3 -up-> s5
+
+p4 -up-> s5
+p4 -up-> s7
+
+p5 -up-> s7
+
+caption Artefato [ValueStream_Current] - Documento 02 Business & Capability Assessment
+@enduml
